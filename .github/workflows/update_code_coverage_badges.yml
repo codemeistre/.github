@@ -50,29 +50,22 @@ jobs:
       ######################### Prepare the environment ########################
       ##########################################################################
       - name: Checkout repo
-        uses: actions/checkout@v3
-      - name: Use node16
-        uses: actions/setup-node@v3
+        uses: actions/checkout@v4
+      - name: Use node26
+        uses: actions/setup-node@v4
         with:
-          node-version: '16'
-          cache: 'yarn'
-      - uses: actions/cache@v3
-        name: Cache Jest cache
-        id: cache-jest-cache
-        with:
-          path: .jest-cache
-          key: ${{ runner.os }}-${{ matrix.node-version }}-jest
-      - run: yarn --frozen-lockfile
-        if: steps.cache-yarn-cache.outputs.cache-hit != 'true' || steps.cache-node-modules.outputs.cache-hit != 'true'
+          node-version: '26'
+          cache: 'npm'
+      - run: npm ci
       ##########################################################################
       - name: Run unit tests generating coverage report
-        run: yarn test:cov:ci
+        run: npm run test:cov:ci
 
       - name: Add coverage report badges to README.md
-        run: yarn coverage:update-badges
+        run: npm run coverage:update-badges
 
       - name: Formatting README.md
-        run: yarn prettier --write README.md
+        run: npx prettier --write README.md
 
       - name: Show changes
         id: gitdiff
@@ -90,7 +83,7 @@ jobs:
           default_author: github_actions
 
       - name: Upload "coverage" directory
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v4
         with:
           name: ${{ inputs.artifact-name }}
           path: ./coverage
