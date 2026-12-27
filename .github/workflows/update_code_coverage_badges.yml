@@ -42,7 +42,7 @@ jobs:
         !contains(github.event.pull_request.labels.*.name, '[type] dependencies') &&
         github.event.pull_request.merged == true
       ) || true
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.RUNNER || 'ubuntu-latest' }}
     env:
       HUSKY: 0 # disable Husky git hooks
     steps:

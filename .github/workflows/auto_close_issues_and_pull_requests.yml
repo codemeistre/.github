@@ -22,7 +22,7 @@ jobs:
   check_issue_author:
     name: Check issue author association
     timeout-minutes: 1
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.RUNNER || 'ubuntu-latest' }}
     if: ${{ github.event.issue }}
     steps:
       ## See https://docs.github.com/en/rest/reference/issues
@@ -39,7 +39,7 @@ jobs:
   check_pr_author:
     name: Check pull request author association
     timeout-minutes: 1
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.RUNNER || 'ubuntu-latest' }}
     if: ${{ github.event.pull_request }}
     steps:
       ## See https://docs.github.com/en/rest/reference/pulls
