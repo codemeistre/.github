@@ -20,7 +20,7 @@ jobs:
     name: "Write 'create issue branch' comment"
     timeout-minutes: 3
     if: ${{ github.event.label.name == '[status] in progress' && github.event.issue.state == 'open' }}
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.RUNNER || 'ubuntu-latest' }}
     permissions:
       issues: write
     steps:
